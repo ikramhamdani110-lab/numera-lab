@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NUMERA LAB — Explore the Logic Behind Numbers</title>
+  <meta name="description" content="Interactive number-system laboratory: binary logic circuits, mechanical decimal arithmetic, octal bit-grouping and hexadecimal memory exploration." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    try {
+      const t = localStorage.getItem('numera-theme') || 'dark';
+      document.documentElement.dataset.theme = t;
+    } catch { document.documentElement.dataset.theme = 'dark'; }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <header class="site-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b4"></span>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">NUMERA <em>LAB</em></span>
+          <span class="brand-tag">Explore the Logic Behind Numbers</span>
+        </div>
+      </div>
+      <nav class="module-nav" id="module-nav" aria-label="Number systems">
+        <button class="nav-btn active" data-module="binary"><span class="dot dot-binary"></span>Binary</button>
+        <button class="nav-btn" data-module="decimal"><span class="dot dot-decimal"></span>Decimal</button>
+        <button class="nav-btn" data-module="octal"><span class="dot dot-octal"></span>Octal</button>
+        <button class="nav-btn" data-module="hex"><span class="dot dot-hex"></span>Hexadecimal</button>
+        <button class="nav-btn" data-module="studio"><span class="dot dot-studio"></span>Convert</button>
+      </nav>
+      <button id="theme-toggle" class="theme-toggle" title="Toggle light and dark theme" aria-label="Toggle color theme">
+        <span class="theme-icon">◐</span>
+      </button>
+    </header>
+
+    <main id="module-root" class="module-root">
+      <!-- The active module is rendered here -->
+    </main>
+
+    <footer class="site-footer">
+      <span>NUMERA LAB — a gate-faithful arithmetic laboratory. Binary results are computed by real Boolean logic gates ported from the original Java implementation.</span>
+    </footer>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
